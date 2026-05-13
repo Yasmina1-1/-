@@ -213,7 +213,24 @@ class MainApp(wg.QWidget):
             pixmap = QPixmap(f"imports\\{product['photo']}")
             ui.label.setPixmap(pixmap)
             ui.label.setScaledContents(True)
+    
+        def choose_product_photo(self, ui):
+        """Выбрать фото для товара"""
+        path, _ = wg.QFileDialog.getOpenFileName(
+            self, "Выбрать фото", "", "Images (*.png *.jpg *.jpeg)"
+        )
+        if path:
+            filename = os.path.basename(path)
+            dest_path = f"imports\\{filename}"
 
+            if os.path.abspath(path) != os.path.abspath(dest_path):
+                shutil.copy(path, dest_path)
+
+            pixmap = QPixmap(dest_path).scaled(300, 200)
+            ui.label.setPixmap(pixmap)
+            ui.label.setScaledContents(True)
+            ui.label.filename = filename
+            
     def save_product(self, ui, dialog, product):
         """Сохранить товар (создать или обновить)"""
         # 1. Определяем фото
@@ -263,22 +280,7 @@ class MainApp(wg.QWidget):
             dialog.accept()
             self.apply_filters()
 
-    def choose_product_photo(self, ui):
-        """Выбрать фото для товара"""
-        path, _ = wg.QFileDialog.getOpenFileName(
-            self, "Выбрать фото", "", "Images (*.png *.jpg *.jpeg)"
-        )
-        if path:
-            filename = os.path.basename(path)
-            dest_path = f"imports\\{filename}"
 
-            if os.path.abspath(path) != os.path.abspath(dest_path):
-                shutil.copy(path, dest_path)
-
-            pixmap = QPixmap(dest_path).scaled(300, 200)
-            ui.label.setPixmap(pixmap)
-            ui.label.setScaledContents(True)
-            ui.label.filename = filename
 
     # ========== ЗАКАЗЫ ==========
     def refresh_orders(self):
