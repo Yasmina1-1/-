@@ -36,9 +36,9 @@ class MainApp(wg.QWidget):
     # ========== НАСТРОЙКА КНОПОК (одно место, всё видно) ==========
     def setup_buttons(self):
         # Кнопки авторизации
-        self.ui.pushButton_2.clicked.connect(self.login_as_guest)
-        self.ui.pushButton.clicked.connect(self.login_as_user)
-        self.ui.pushButton_3.clicked.connect(self.logout)
+        self.ui.pushButton_2.clicked.connect(self.login_as_guest)    # Гость
+        self.ui.pushButton.clicked.connect(self.login_as_user)       # Войти
+        self.ui.pushButton_3.clicked.connect(self.logout)            # Выход из списка товаров к окну авторизации
 
         # Кнопки навигации
         self.ui.pushButton_4.clicked.connect(self.open_product_form)    # Добавить товар
